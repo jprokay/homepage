@@ -1,99 +1,69 @@
 #!/bin/bash
 
 # Generate sitemap.xml from posts directory
-# This script creates a sitemap with all static pages and blog posts
+# Outputs clean URLs only (no .md variants — those redirect via Caddy)
 
 POSTS_DIR="site/posts"
 SITEMAP="site/public/sitemap.xml"
 DOMAIN="https://jprokay.com"
+TODAY=$(date +%Y-%m-%d)
 
-# Start sitemap
-cat > "$SITEMAP" << 'EOF'
-<?xml version="1.0" encoding="UTF-8"?>
-
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-   <url>
-
-      <loc>https://jprokay.com/</loc>
-
-      <lastmod>2024-06-01</lastmod>
-
-      <changefreq>daily</changefreq>
-
-      <priority>0.8</priority>
-
-   </url>
-   <url>
-
-      <loc>https://jprokay.com/blog</loc>
-
-      <lastmod>2024-06-01</lastmod>
-
-      <changefreq>monthly</changefreq>
-
-      <priority>0.8</priority>
-
-   </url>
-   <url>
-
-      <loc>https://jprokay.com/feed</loc>
-
-      <lastmod>2024-06-01</lastmod>
-
-      <changefreq>daily</changefreq>
-
-      <priority>0.8</priority>
-
-   </url>
-   <!-- Individual post URLs -->
-EOF
-
-# Process each post in the posts directory
+# Find the most recent post date for the homepage lastmod
+LATEST_POST_DATE=""
 for post in "$POSTS_DIR"/*.md; do
     if [ -f "$post" ]; then
-        # Extract filename without path
-        filename=$(basename "$post")
-        
-        # Extract date from frontmatter
         date=$(grep -m1 "^date:" "$post" | sed 's/date: //')
-        
-        # Add entries for both .md and without extension
+        if [ -z "$LATEST_POST_DATE" ] || [[ "$date" > "$LATEST_POST_DATE" ]]; then
+            LATEST_POST_DATE="$date"
+        fi
+    fi
+done
+
+# Start sitemap
+cat > "$SITEMAP" << EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${DOMAIN}/</loc>
+    <lastmod>${LATEST_POST_DATE}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>${DOMAIN}/about</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>${DOMAIN}/feed</loc>
+    <lastmod>${LATEST_POST_DATE}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+EOF
+
+# Process each post — clean URLs only
+for post in "$POSTS_DIR"/*.md; do
+    if [ -f "$post" ]; then
+        filename=$(basename "$post" .md)
+        date=$(grep -m1 "^date:" "$post" | sed 's/date: //')
+
         cat >> "$SITEMAP" << EOF
-   <url>
-
-      <loc>$DOMAIN/post/$filename</loc>
-
-      <lastmod>$date</lastmod>
-
-      <changefreq>monthly</changefreq>
-
-      <priority>0.7</priority>
-
-   </url>
-
-   <url>
-
-      <loc>$DOMAIN/post/${filename%.md}</loc>
-
-      <lastmod>$date</lastmod>
-
-      <changefreq>monthly</changefreq>
-
-      <priority>0.7</priority>
-
-   </url>
+  <url>
+    <loc>${DOMAIN}/post/${filename}</loc>
+    <lastmod>${date}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 EOF
     fi
 done
 
 # Close sitemap
-cat >> "$SITEMAP" << 'EOF'
+echo "</urlset>" >> "$SITEMAP"
 
+# Also copy to root so /sitemap.xml and /public/sitemap.xml serve the same content
+cp "$SITEMAP" "site/sitemap.xml"
 
-   <!-- Add new posts manually when you create them -->
-</urlset>
-
-EOF
-
-echo "Sitemap generated at $SITEMAP"
+echo "Sitemap generated at $SITEMAP with $(grep -c '<loc>' "$SITEMAP") URLs"

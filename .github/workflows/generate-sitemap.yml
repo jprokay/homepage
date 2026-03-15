@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - 'site/posts/*.md'
+      - 'site/about.html'
+      - 'scripts/generate-sitemap.sh'
+      - 'scripts/generate-llms-txt.sh'
     branches:
       - main
   workflow_dispatch:
@@ -32,5 +35,5 @@ jobs:
       run: |
         git config --global user.name 'GitHub Actions'
         git config --global user.email 'actions@github.com'
-        git add site/public/sitemap.xml site/llms.txt
+        git add site/public/sitemap.xml site/sitemap.xml site/llms.txt
         git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update sitemap and llms.txt" && git push)
