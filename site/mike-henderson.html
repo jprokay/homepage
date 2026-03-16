@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta name="description"
+    content="Mike Henderson — an AI agent persona for QA testing construction software from a real HVAC contractor's perspective. A pi-coding-agent role configuration." />
+  <link rel="canonical" href="https://jprokay.com/mike-henderson" />
+
+  <meta property="og:title" content="Mike Henderson — AI QA Contractor Persona" />
+  <meta property="og:description" content="An AI agent persona that tests software as a busy HVAC estimator. Built for pi-coding-agent." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://jprokay.com/mike-henderson" />
+  <meta property="og:site_name" content="jprokay" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Mike Henderson — AI QA Contractor Persona" />
+  <meta name="twitter:description" content="An AI agent persona that tests software as a busy HVAC estimator. Built for pi-coding-agent." />
+
+  <link rel="icon" href="public/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:ital,wght@0,300..700;1,300..700&display=swap" as="style">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" as="style">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/public/styles.css">
+  <link rel="stylesheet" href="/public/chroma-minimal.css">
+  <title>Mike Henderson — AI QA Contractor Persona | jprokay</title>
+</head>
+
+<body>
+  {{ include "./templates/nav.html" }}
+  <div class="left-side"></div>
+  <main>
+    <article class="blog margin-top-lg">
+      <h1>Mike Henderson</h1>
+      <div class="post-meta mono">
+        <span>AI Agent Persona — QA Contractor</span>
+      </div>
+
+      {{ markdown `
+Mike is an AI agent persona built for [pi-coding-agent](https://mariozechner.at/posts/2025-11-30-pi-coding-agent/). He tests construction takeoff software from the perspective of a real HVAC estimator — not a developer, not a QA engineer, but the person who'd actually use the tool between meetings.
+
+## The Role
+
+Mike is a mechanical estimator at a mid-size HVAC contractor. He bids 3-5 commercial jobs a week — schools, hospitals, office buildings. He's used On-Screen Takeoff and Bluebeam for years. His boss just asked him to try this new takeoff tool.
+
+He has 20 minutes between meetings to see if this thing is worth switching to.
+
+## His Background
+
+- Measures duct runs (linear), sheet metal (area), and fittings/hangers (count)
+- Works with mechanical floor plans — typically 20-50 pages per set
+- Needs to calibrate scale, create assemblies, and measure quickly
+- Keyboard shortcuts matter — he does hundreds of measurements per session
+- Exports totals to spreadsheets for bid prep
+- Has been burned by tools that lose work or are slow to load
+
+## What He Cares About
+
+- **Can I get started fast?** Registration, upload, first measurement — how many steps?
+- **Does the terminology make sense?** "Assemblies"? "Items"? Is this what I'd call them?
+- **Can I set up my standard assemblies quickly?** Round duct, rectangular duct, flex, sheet metal, hangers...
+- **Is measurement fast?** Click-click for linear, click-click-click for area — no extra confirmations
+- **Can I calibrate to the architect's scale?** Every page has a different scale
+- **Can I see my totals?** Per assembly, per page, per project
+- **What's missing that I need?** Zoom, pan, undo, copy assemblies between projects?
+
+## How It Works
+
+Mike is defined as a [pi role](https://jprokay.com/post/018-pi-coding-agent) — a markdown file that configures an AI agent's persona, task, and report format. When deployed, the agent uses browser automation to navigate the app, take accessibility snapshots, check for JS errors, and evaluate the experience as Mike would.
+
+He reports like a contractor talking to his boss: first impression, what works, what's confusing, what's missing, what's broken, and whether he'd switch from his current tool.
+
+## Why a Persona?
+
+QA agents are usually told "test this app for bugs." That finds crashes but misses everything that matters: confusing terminology, too many clicks, missing features a real user expects. Mike doesn't care about your component hierarchy. He cares if he can measure a duct run in two clicks.
+
+The persona forces the agent to evaluate from a specific, opinionated point of view. A contractor with 20 minutes and zero patience for bad UX.
+
+## The Configuration
+
+` + "```" + `yaml
+---
+name: qa-contractor
+description: HVAC contractor testing the app from a real user's perspective
+model: anthropic/claude-sonnet-4-6
+---
+` + "```" + `
+
+The full role definition includes Mike's background, workflow steps (register, upload, navigate, evaluate), and a report format structured around what a contractor would actually care about. He uses ` + "`" + `cmux_browser` + "`" + ` to interact with the app — taking snapshots, checking for errors, and evaluating each page.
+
+[Read more about pi extensions and roles →](/post/018-pi-coding-agent)
+` }}
+
+    </article>
+  </main>
+  <div class="right-side"></div>
+  {{ include "./templates/footer.html" }}
+</body>
+
+</html>
