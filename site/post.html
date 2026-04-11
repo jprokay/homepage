@@ -45,6 +45,29 @@
     {{ if $parsed.Meta.tags }}
     <meta property="article:tag" content="{{ $parsed.Meta.tags }}" />
     {{ end }}
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "{{ $parsed.Meta.title }}",
+        "description": "{{ $parsed.Meta.description | default `Blog post by Julian Prokay` }}",
+        "datePublished": "{{ $parsed.Meta.date }}",
+        "author": {
+          "@type": "Person",
+          "name": "Julian Prokay",
+          "url": "https://jprokay.com/about"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Julian Prokay"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://jprokay.com/post/{{ trimSuffix ".md" $postFile }}"
+        }
+      }
+    </script>
     
     <!-- Twitter Card tags -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -78,7 +101,29 @@
           {{ end }}
         </div>
           {{ markdown $parsed.Body }}
-        <div class="post-navigation margin-top-lg">
+        
+        <div class="read-next margin-top-lg post-navigation">
+          <hr>
+          <h3>More Posts</h3>
+          <div class="more-posts">
+            {{ $currentFile := $postFile }}
+            {{ $allFiles := reverse (sortAlpha (listFiles "./posts")) }}
+            {{ $count := 0 }}
+            {{ range $f := $allFiles }}
+              {{ if and (ne $f $currentFile) (lt $count 3) }}
+                {{ $c := readFile (nospace (cat "./posts/" $f)) }}
+                {{ $p := splitFrontMatter $c }}
+                <div class="more-post-item margin-bottom-sm">
+                  <a href="/post/{{ trimSuffix ".md" $f }}">{{ $p.Meta.title }}</a>
+                  <span class="post-meta mono" style="font-size: 0.8em; margin-left: 10px;">{{ $p.Meta.date | htmlDate }}</span>
+                </div>
+                {{ $count = add $count 1 }}
+              {{ end }}
+            {{ end }}
+          </div>
+        </div>
+
+        <div class="post-navigation margin-top-md">
           <a href="/feed">← Back to all posts</a>
         </div>
       </article>
