@@ -6,6 +6,8 @@ I'm Julian Prokay, a software engineer passionate about building tools and shari
 
 ## Blog Posts
 
+- ["Claude Code Alternatives: Uncoupling from Anthropic with Pi Agent"](https://jprokay.com/post/020-uncoupling-from-anthropic): Learn about Claude Code alternatives and how to uncouple from Anthropic using the Pi Agent. Opus is not the only model worth your time—discover why Gemini 3 Flash and others might be the right fit.
+- ["QA is the Killer App for PI & Claude Coding Agents"](https://jprokay.com/post/019-qa-agents-not-coding-agents): Why QA is the best use case for pi agents and Claude Code. Learn how to use persona-driven agents and cmux for automated browser testing.
 - ["pi: The Coding Agent For Your Workflow"](https://jprokay.com/post/018-pi-coding-agent): Most coding agents (and especially their interfaces) have limited extensibility. pi is a minimal terminal harness you extend with TypeScript — custom tools, commands, and even the TUI. Here's how I built three extensions that turned it into an agentic IDE.
 - [Working on the Go with Terminus, Tailscale, and Claude](https://jprokay.com/post/017-mobile-dev-workflow): A look at using Terminus, Tailscale, and Claude Code to enable productive development sessions from anywhere.
 - [Looking back on a year of change](https://jprokay.com/post/016-reflections-on-2025): 2025 has been a transformative year both personally and professionally. Let's reflect and look forward to 2026
@@ -13,7 +15,7 @@ I'm Julian Prokay, a software engineer passionate about building tools and shari
 - [Process update - How I use Agents as of Dec. 2025](https://jprokay.com/post/014-process-update): My process has solidified over the fall into something consistent and repeatable. Even as models change, I have found a lightweight, easy to manage flow with Claude.
 - [Finally Understanding Subagents](https://jprokay.com/post/013-finally-understanding-subagents): Creating subagent configurations for specific tasks in Claude Code or Opencode.
 - [Planning with Claude Desktop, Coding with Claude Code ](https://jprokay.com/post/012-claude-and-claude-code): Using different types of Claude to play to their strengths
-- [Claude Code Custom Slash Commands ](https://jprokay.com/post/011-slash-commands): 3 Custom Slash Commands to orchestrate an end-to-end development life cycle using Claude Code
+- ["Claude Code Custom Slash Commands: List & Workflow Guide"](https://jprokay.com/post/011-slash-commands): Explore a list of custom Claude Code slash commands to automate your dev workflow, from GitHub project setup to automated PRs.
 - [Remote Agents and You ](https://jprokay.com/post/010-remote-agents): Remote coding agents like Devin are getting a lot of hype. Are they ready for primetime?
 - [Helpful MCP Servers ](https://jprokay.com/post/009-mcp-suggestions): 3 MCP Servers that have made a difference
 - [Enterprise Vibe Coding ](https://jprokay.com/post/008-enterprise-vibes): Ideas on avoiding slop when you are trying to vibe
