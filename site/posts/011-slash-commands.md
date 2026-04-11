@@ -1,8 +1,8 @@
 ---
-title: Claude Code Custom Slash Commands 
+title: "Claude Code Custom Slash Commands: List & Workflow Guide"
 date: 2025-07-28
 tags: claude code, artificial intelligence
-description: 3 Custom Slash Commands to orchestrate an end-to-end development life cycle using Claude Code
+description: Explore a list of custom Claude Code slash commands to automate your dev workflow, from GitHub project setup to automated PRs.
 ---
 
 Since moving from Aider to Claude Code, I struggled to get Claude to consistently perform certain

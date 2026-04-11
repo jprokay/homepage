@@ -101,3 +101,7 @@ Plus it is extremely fun. There is something satisfying about typing `/ops` and 
 information.
 
 ![Uninteresting ops output - a good thing](/public/pi-ops.png)
+
+***
+
+**Update (April 2026):** I've since expanded my Pi setup to handle [Automated QA through persona-driven agents](/post/019-qa-agents-not-coding-agents). If you're finding the transition away from standard tools like Claude Code difficult, check out my thoughts on [uncoupling from Anthropic with Pi](/post/020-uncoupling-from-anthropic).
