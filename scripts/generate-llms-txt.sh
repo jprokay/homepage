@@ -9,11 +9,19 @@ DOMAIN="https://jprokay.com"
 
 # Start llms.txt
 cat > "$LLMS_FILE" << 'EOF'
-# Julian Prokay's Blog
+# Julian Prokay
 
-> Full-stack developer with 15 years of experience architecting systems, building teams, and deploying infrastructure. Writing about AI development, software engineering, and the intersection of technology and creativity.
+> Principal engineer with 15 years of experience architecting systems, building teams, and deploying infrastructure. Writing about AI-assisted development, software engineering, and the systems around both.
 
-I'm Julian Prokay, a software engineer passionate about building tools and sharing insights about modern development practices, particularly around AI-assisted coding and efficient software workflows.
+I'm Julian Prokay. I currently work on agentic insurance at Counterpart and write about the practical side of building software with agents: where they help, where they make a mess, and how the engineer's job changes when writing the code is no longer the bottleneck.
+
+## Consulting
+
+I help startups and scaleups with engineering hiring and practical AI-assisted development using tools such as Pi and Claude Code. That can mean designing an interview loop, reviewing an agent workflow, training a team, or putting guardrails around agentic development. I am not selling a generic "AI transformation."
+
+Contact: [LinkedIn](https://www.linkedin.com/in/julian-prokay/)
+
+Structured details: [profile.json](https://jprokay.com/api/profile.json)
 
 ## Top Posts
 
@@ -77,6 +85,15 @@ cat >> "$LLMS_FILE" << 'EOF'
 - [LinkedIn](https://www.linkedin.com/in/julian-prokay/)
 - [GitHub](https://github.com/jprokay)
 - [Bandcamp](https://bandcamp.com/jbeard)
+
+## Machine-readable resources
+
+- [Agent overview](https://jprokay.com/agent.md)
+- [Profile, work history, links, and consulting](https://jprokay.com/api/profile.json)
+- [Post metadata](https://jprokay.com/api/posts.json)
+- [API documentation](https://jprokay.com/docs/api.md)
+- [OpenAPI description](https://jprokay.com/openapi.json)
+- [Agent skill index](https://jprokay.com/.well-known/agent-skills/index.json)
 
 ## Optional
 

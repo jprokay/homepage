@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "name": "Julian Prokay public resources",
+  "description": "Public, read-only profile and writing resources. This domain does not operate an A2A or MCP server.",
+  "target": "https://jprokay.com/",
+  "authentication_required": false,
+  "resources": [
+    {
+      "type": "agent-skills",
+      "url": "https://jprokay.com/.well-known/agent-skills/index.json"
+    },
+    {
+      "type": "api-catalog",
+      "url": "https://jprokay.com/.well-known/api-catalog"
+    },
+    {
+      "type": "agent-document",
+      "url": "https://jprokay.com/agent.md"
+    }
+  ]
+}

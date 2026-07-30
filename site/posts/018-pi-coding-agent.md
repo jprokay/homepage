@@ -7,6 +7,8 @@ description: >
   pi is a minimal terminal harness you extend with TypeScript — custom tools, commands,
   and even the TUI. Here's how I built three extensions that turned it into an agentic
   IDE.
+image: /public/pi-task.png
+image_alt: A Pi coding-agent task shown in a terminal interface
 ---
 
 It has been almost a year since Claude Code launched and upended the IDE as the primary

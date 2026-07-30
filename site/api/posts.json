@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0",
+  "count": 20,
+  "posts": [
+    {
+      "slug": "020-uncoupling-from-anthropic",
+      "title": "Claude Code Alternatives: Uncoupling from Anthropic with Pi Agent",
+      "date": "2026-04-10",
+      "tags": ["anthropic", "claude code", "pi agent", "open source", "AI", "artificial intelligence", "gemini 3 flash", "gpt-5"],
+      "description": "Learn about Claude Code alternatives and how to uncouple from Anthropic using the Pi Agent. Opus is not the only model worth your time—discover why Gemini 3 Flash and others might be the right fit.",
+      "url": "https://jprokay.com/post/020-uncoupling-from-anthropic"
+    },
+    {
+      "slug": "019-qa-agents-not-coding-agents",
+      "title": "QA is the Killer App for PI & Claude Coding Agents",
+      "date": "2026-03-16",
+      "tags": ["ai", "tooling", "qa", "agents", "cmux", "pi", "developer experience", "pi agent"],
+      "description": "Why QA is the best use case for pi agents and Claude Code. Learn how to use persona-driven agents and cmux for automated browser testing.",
+      "url": "https://jprokay.com/post/019-qa-agents-not-coding-agents"
+    },
+    {
+      "slug": "018-pi-coding-agent",
+      "title": "pi: The Coding Agent For Your Workflow",
+      "date": "2026-02-15",
+      "tags": ["ai", "tooling", "extensions", "pi", "developer experience"],
+      "description": "Most coding agents have limited extensibility. Pi is a minimal terminal harness you extend with TypeScript, custom tools, commands, and even the TUI.",
+      "url": "https://jprokay.com/post/018-pi-coding-agent"
+    },
+    {
+      "slug": "017-mobile-dev-workflow",
+      "title": "Working on the Go with Terminus, Tailscale, and Claude",
+      "date": "2025-01-13",
+      "tags": ["tooling", "workflow", "mobile", "artificial intelligence"],
+      "description": "A look at using Terminus, Tailscale, and Claude Code to enable productive development sessions from anywhere.",
+      "url": "https://jprokay.com/post/017-mobile-dev-workflow"
+    },
+    {
+      "slug": "016-reflections-on-2025",
+      "title": "Looking back on a year of change",
+      "date": "2025-12-27",
+      "tags": ["artificial intelligence", "retrospective", "self-improvement"],
+      "description": "2025 has been a transformative year both personally and professionally. Let's reflect and look forward to 2026.",
+      "url": "https://jprokay.com/post/016-reflections-on-2025"
+    },
+    {
+      "slug": "015-devenv",
+      "title": "devenv - The best tool for the job",
+      "date": "2025-12-12",
+      "tags": ["devenv", "dev tools", "productivity"],
+      "description": "What if setting up a project just required you to open it? A practical look at reproducible development environments with devenv.",
+      "url": "https://jprokay.com/post/015-devenv"
+    },
+    {
+      "slug": "014-process-update",
+      "title": "Process update - How I use Agents as of Dec. 2025",
+      "date": "2025-11-30",
+      "tags": ["claude", "claude code", "artificial intelligence"],
+      "description": "A lightweight, repeatable workflow for planning and building with coding agents.",
+      "url": "https://jprokay.com/post/014-process-update"
+    },
+    {
+      "slug": "013-finally-understanding-subagents",
+      "title": "Finally Understanding Subagents",
+      "date": "2025-09-08",
+      "tags": ["claude", "claude code", "opencode", "AI"],
+      "description": "Creating subagent configurations for specific tasks in Claude Code or OpenCode.",
+      "url": "https://jprokay.com/post/013-finally-understanding-subagents"
+    },
+    {
+      "slug": "012-claude-and-claude-code",
+      "title": "Planning with Claude Desktop, Coding with Claude Code",
+      "date": "2025-08-04",
+      "tags": ["claude", "claude code", "artificial intelligence"],
+      "description": "Using different types of Claude to play to their strengths.",
+      "url": "https://jprokay.com/post/012-claude-and-claude-code"
+    },
+    {
+      "slug": "011-slash-commands",
+      "title": "Claude Code Custom Slash Commands: List & Workflow Guide",
+      "date": "2025-07-28",
+      "tags": ["claude code", "artificial intelligence"],
+      "description": "Custom Claude Code slash commands for a development workflow, from GitHub project setup to automated pull requests.",
+      "url": "https://jprokay.com/post/011-slash-commands"
+    },
+    {
+      "slug": "010-remote-agents",
+      "title": "Remote Agents and You",
+      "date": "2025-06-24",
+      "tags": ["artificial intelligence", "Devin", "Codegen", "remote agents"],
+      "description": "Remote coding agents are getting a lot of hype. Are they ready for primetime?",
+      "url": "https://jprokay.com/post/010-remote-agents"
+    },
+    {
+      "slug": "009-mcp-suggestions",
+      "title": "Helpful MCP Servers",
+      "date": "2025-06-18",
+      "tags": ["artificial intelligence", "MCP", "Claude", "LLM"],
+      "description": "Three MCP servers that have made a difference.",
+      "url": "https://jprokay.com/post/009-mcp-suggestions"
+    },
+    {
+      "slug": "008-enterprise-vibes",
+      "title": "Enterprise Vibe Coding",
+      "date": "2025-06-10",
+      "tags": ["artificial intelligence", "aider", "Claude", "LLM"],
+      "description": "Ideas on avoiding slop when you are trying to vibe.",
+      "url": "https://jprokay.com/post/008-enterprise-vibes"
+    },
+    {
+      "slug": "007-on-ai-assistance",
+      "title": "Reformed AI Skeptic",
+      "date": "2025-06-04",
+      "tags": ["artificial intelligence", "aider", "Claude", "LLM"],
+      "description": "AI assistants are changing coding. Is it still worth the skepticism?",
+      "url": "https://jprokay.com/post/007-on-ai-assistance"
+    },
+    {
+      "slug": "006-shifting-left",
+      "title": "Shifting Left",
+      "date": "2025-06-02",
+      "tags": ["hackernews", "AI", "artificial intelligence", "software design"],
+      "description": "AI is shifting engineering toward judgment and evaluation. What skills will engineers need to be successful?",
+      "url": "https://jprokay.com/post/006-shifting-left"
+    },
+    {
+      "slug": "005-mvb",
+      "title": "Minimal Viable Blogging",
+      "date": "2025-05-03",
+      "tags": ["golang", "caddy", "blogging"],
+      "description": "Starting a blog does not require Rails, Django, or Astro. You can do it with HTML, CSS, and a bit of Caddy.",
+      "url": "https://jprokay.com/post/005-mvb"
+    },
+    {
+      "slug": "004-sorting-files",
+      "title": "Sorting files in reverse order",
+      "date": "2025-05-03",
+      "tags": ["golang", "caddy", "blogging"],
+      "description": "Using Sprig and Caddy template functions to render a list of posts in reverse order.",
+      "url": "https://jprokay.com/post/004-sorting-files"
+    },
+    {
+      "slug": "003-styling-code-with-chroma",
+      "title": "Styling code blocks with Chroma",
+      "date": "2025-04-26",
+      "tags": ["golang", "caddy", "blogging"],
+      "description": "Setting up CSS with Chroma to render code blocks.",
+      "url": "https://jprokay.com/post/003-styling-code-with-chroma"
+    },
+    {
+      "slug": "002-anatomy-of-a-post",
+      "title": "Anatomy of a Post",
+      "date": "2025-04-25",
+      "tags": ["golang", "caddy", "blogging"],
+      "description": "Leveraging Caddy's splitFrontMatter function to build a feed.",
+      "url": "https://jprokay.com/post/002-anatomy-of-a-post"
+    },
+    {
+      "slug": "001-first-post",
+      "title": "Hello World",
+      "date": "2025-04-22",
+      "tags": ["golang", "caddy", "blogging"],
+      "description": "Using Caddy templates to generate a link feed in the style of Simon Willison.",
+      "url": "https://jprokay.com/post/001-first-post"
+    }
+  ]
+}

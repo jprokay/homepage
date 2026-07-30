@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jprokay.com/schemas/blog-post.schema.json",
+  "title": "jprokay.com blog post frontmatter",
+  "description": "Public metadata contract used to render post pages, previews, feeds, and Schema.org BlogPosting JSON-LD.",
+  "type": "object",
+  "required": [
+    "title",
+    "date",
+    "tags",
+    "description"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date",
+      "description": "The date of a meaningful human edit. Omit for formatting-only or metadata-only changes."
+    },
+    "tags": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Comma-separated keywords used by the post page and BlogPosting metadata."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "image": {
+      "type": "string",
+      "pattern": "^(https://|/public/)",
+      "description": "A representative article image, not a generic site image or placeholder."
+    },
+    "image_alt": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "dependentRequired": {
+    "image": [
+      "image_alt"
+    ],
+    "image_alt": [
+      "image"
+    ]
+  },
+  "additionalProperties": true
+}

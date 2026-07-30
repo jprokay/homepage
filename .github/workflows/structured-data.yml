@@ -1,0 +1,43 @@
+name: Structured data
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+    paths:
+      - "site/**"
+      - "site/schemas/**"
+      - "scripts/validate-post-metadata.rb"
+      - "scripts/validate-structured-data.sh"
+      - "Caddyfile"
+      - "Dockerfile"
+      - ".github/workflows/structured-data.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate post metadata
+        run: ruby scripts/validate-post-metadata.rb
+
+      - name: Build site
+        run: docker build --tag homepage-structured-data .
+
+      - name: Validate rendered JSON-LD
+        run: |
+          docker run --rm --detach \
+            --name homepage-structured-data \
+            --publish 127.0.0.1:8080:8080 \
+            --env PORT=8080 \
+            homepage-structured-data
+          trap 'docker stop homepage-structured-data' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8080/ >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          BASE_URL=http://127.0.0.1:8080 scripts/validate-structured-data.sh

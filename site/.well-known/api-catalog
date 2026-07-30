@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://jprokay.com/",
+      "service-desc": [
+        {
+          "href": "https://jprokay.com/openapi.json",
+          "type": "application/vnd.oai.openapi+json;version=3.1"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://jprokay.com/docs/api.md",
+          "type": "text/markdown"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://jprokay.com/api/health.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

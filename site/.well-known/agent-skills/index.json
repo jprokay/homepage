@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "research-julian-prokay",
+      "type": "skill-md",
+      "description": "Retrieve verified public information about Julian Prokay's profile, work history, consulting services, links, and writing.",
+      "url": "https://jprokay.com/.well-known/agent-skills/research-julian-prokay/SKILL.md",
+      "digest": "sha256:d9bdb371165011604312e81fa08fca22330e747d0a3a724598d31a8e8485425e"
+    }
+  ]
+}

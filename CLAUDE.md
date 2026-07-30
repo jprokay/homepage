@@ -81,10 +81,20 @@ title: Post Title
 date: 2025-01-15
 tags: tag1, tag2
 description: SEO description
+# Optional: use updated only for a meaningful human edit.
+updated: 2025-01-20
+# Optional: image and image_alt must be provided together.
+image: /public/post-image.png
+image_alt: Description of the representative article image
 ---
 
 Post content in markdown...
 ```
+
+Post metadata is described by `site/schemas/blog-post.schema.json`. Run
+`ruby scripts/validate-post-metadata.rb` after editing frontmatter. With the
+site running, run `BASE_URL=http://127.0.0.1:2019 scripts/validate-structured-data.sh`
+to validate every rendered JSON-LD block.
 
 ## Adding New Features
 

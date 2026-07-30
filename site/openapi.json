@@ -1,0 +1,172 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Julian Prokay Public Profile API",
+    "version": "1.0.0",
+    "description": "A public, read-only source for Julian Prokay's profile, work history, links, consulting services, and posts."
+  },
+  "servers": [
+    {
+      "url": "https://jprokay.com"
+    }
+  ],
+  "paths": {
+    "/api/profile.json": {
+      "get": {
+        "operationId": "getProfile",
+        "summary": "Get Julian Prokay's profile",
+        "description": "Returns profile, consulting, work-history, and link data. No authentication is required.",
+        "responses": {
+          "200": {
+            "description": "Profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDocument"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/posts.json": {
+      "get": {
+        "operationId": "listPosts",
+        "summary": "List blog posts",
+        "description": "Returns post metadata and canonical URLs in newest post-sequence order.",
+        "responses": {
+          "200": {
+            "description": "Post index",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostIndex"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health.json": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Read the static API status document",
+        "responses": {
+          "200": {
+            "description": "Status document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProfileDocument": {
+        "type": "object",
+        "required": ["schema_version", "person", "consulting", "work_history", "links", "posts_url"],
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string",
+            "format": "date"
+          },
+          "person": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "consulting": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "work_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label", "url"],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "posts_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "PostIndex": {
+        "type": "object",
+        "required": ["schema_version", "count", "posts"],
+        "properties": {
+          "schema_version": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "posts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Post"
+            }
+          }
+        }
+      },
+      "Post": {
+        "type": "object",
+        "required": ["slug", "title", "date", "tags", "description", "url"],
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    }
+  }
+}
