@@ -176,6 +176,12 @@ section.work-history>div>h3 {
   margin-bottom: 0px;
 }
 
+.job-note {
+  margin-top: 0;
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+
 body {
   display: grid;
   word-wrap: normal;

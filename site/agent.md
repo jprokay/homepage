@@ -1,6 +1,6 @@
 # Julian Prokay
 
-I am a principal engineer with 15 years of experience architecting systems, building teams, and deploying infrastructure. I currently work on agentic insurance at Counterpart. Before that, I was CTO and cofounder at TrueBuilt Software.
+I am a principal engineer and former CTO with 15 years across consulting, enterprise, and startups. At Counterpart, I build agent harnesses that put AI to work in insurance, a business that runs on PDFs and email, not software. Before that, I was CTO and cofounder at TrueBuilt Software.
 
 Most of my writing is about the practical side of building software with agents: where they help, where they make a mess, and how the engineer's job changes when writing the code is no longer the bottleneck.
 

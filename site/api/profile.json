@@ -1,16 +1,18 @@
 {
-  "schema_version": "1.0",
-  "updated": "2026-07-29",
+  "schema_version": "1.1",
+  "updated": "2026-11-18",
   "person": {
     "name": "Julian Prokay",
     "url": "https://jprokay.com/",
     "profile_url": "https://jprokay.com/about",
     "role": "Principal Engineer",
-    "summary": "Principal engineer with 15 years of experience architecting systems, building teams, and deploying infrastructure.",
+    "headline": "Principal Engineer · Applied AI",
+    "summary": "Principal engineer and former CTO with 15 years across consulting, enterprise, and startups. I put AI to work in businesses that run on PDFs and email, not software.",
     "focus": [
+      "Applied AI and agent harnesses",
+      "AI enablement for non-engineering teams",
       "Agentic software development",
       "Engineering systems and architecture",
-      "Developer workflows",
       "Engineering hiring and team building"
     ]
   },
@@ -44,71 +46,98 @@
   },
   "work_history": [
     {
+      "id": "counterpart",
       "company": "Counterpart",
       "title": "Principal Engineer",
       "start": "2024-06",
       "end": null,
+      "roles_note": "Engineering Manager from June 2024 to January 2025, then Principal Engineer.",
       "highlights": [
-        "Led a team of five engineers that built a bespoke insurance program management system for a national carrier in five months.",
-        "Builds core features of Counterpart's agentic insurance platform.",
-        "Standardizes development practices and improves team performance through AI-enabled tooling and training."
+        "Built an agent harness for the claims team, plus a gateway that keeps credentials out of agents' hands. Its purpose-built tools cut single-claim intake to a fraction of the time a general-purpose agent took on the same model.",
+        "Moved proven intake workflows into a workflow engine on Snowflake, which calls the model only where a step needs judgment.",
+        "Extended the harness to every function, from underwriting to HR, and lead the enablement program that develops an AI champion on each team.",
+        "Led the team that delivered a white-label insurance platform for a major US dental insurance program, on schedule."
       ],
       "technology": [
         "TypeScript",
         "Python",
+        "Anthropic models",
+        "Snowflake",
         "Django",
         "AWS"
       ]
     },
     {
+      "id": "truebuilt",
       "company": "TrueBuilt Software",
-      "title": "CTO and Cofounder",
+      "title": "Chief Technology Officer & Cofounder",
       "start": "2022-06",
       "end": "2024-02",
       "highlights": [
-        "Hired and led a team of five engineers and one designer building a cloud preconstruction software suite.",
-        "Adapted Shape Up with Linear and Notion to encourage autonomy and increase development speed.",
-        "Shipped multiplayer workflows, computer-vision-assisted tools, text search, and processing for construction documents with more than 1,000 pages."
+        "Hired and led a team of five engineers and a designer building construction estimating (takeoff) software for large commercial contractors, and helped secure seed funding.",
+        "Designed a parallel processing pipeline for blueprint sets of thousands of pages, and led development of computer-vision models that find rooms and walls, turning multi-click takeoffs into a single click."
       ],
       "technology": [
         "TypeScript",
         "Next.js",
-        "Vercel",
         "AWS",
+        "YOLOv8",
         "Roboflow"
       ]
     },
     {
+      "id": "assistalong",
       "company": "AssistAlong",
-      "title": "Founding Software Engineer",
+      "title": "Founding Engineer",
       "start": "2021-03",
       "end": "2022-03",
       "highlights": [
-        "Architected a Ruby on Rails API for mobile-friendly Shopify storefronts built with Next.js.",
-        "Built automated reminders through Twilio and Stripe for purchasing an item again by SMS."
+        "Built Shopify-integrated storefronts with SMS reordering."
       ],
       "technology": [
         "Next.js",
         "Ruby on Rails",
-        "AWS",
-        "Shopify"
+        "Stripe",
+        "Twilio"
       ]
     },
     {
+      "id": "workday",
       "company": "Workday",
-      "title": "Principal Software Engineer, Internal Tools",
-      "start": "2015-02",
-      "end": "2022-02",
+      "title": "Principal Software Engineer",
+      "start": "2014-02",
+      "end": "2021-02",
+      "roles_note": "Software Engineer through Principal, on the Student team and then Internal Tools.",
       "highlights": [
-        "Refactored a Scala application that parsed and stored more than five terabytes of logs each week, moved its database infrastructure to MongoDB Atlas, and increased uptime to 99%.",
-        "Built a Ruby on Rails system that ran tests in parallel across thousands of Amazon EC2 instances, saving individual developers hundreds of hours of test time each month.",
-        "Won a company-wide hackathon with a revision-control system for the Workday application that was later developed into a production tool."
+        "Proposed a new way for developers to use Workday's cloud development environments and won support from the heads of the three largest product areas.",
+        "Led the team behind pooled, prebuilt test environments, which spread by word of mouth to most of Workday's developers, and added change-based test selection that cut suite runs from hours to minutes.",
+        "Won a company-wide hackathon with a revision-control prototype that Internal Tools took to production."
       ],
       "technology": [
         "Ruby on Rails",
         "Scala",
-        "MongoDB"
+        "MongoDB",
+        "AWS"
       ]
+    },
+    {
+      "id": "redhat",
+      "company": "Red Hat",
+      "title": "Senior Consultant, Middleware",
+      "start": "2012-01",
+      "end": "2014-02",
+      "highlights": [
+        "Tuned messaging middleware with enterprise clients for performance and fault tolerance, on projects ranging from railway switching-system monitoring to in-flight media streaming."
+      ],
+      "technology": []
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.S. Computer Science",
+      "school": "Georgia Institute of Technology",
+      "start": "2007",
+      "end": "2011"
     }
   ],
   "links": [

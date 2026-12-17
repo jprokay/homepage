@@ -71,6 +71,18 @@ handle @markdownHomepage {
 handle @markdownAbout {
 	rewrite * /about.md
 	header Content-Type "text/markdown; charset=utf-8"
+	# about.md is a template that renders work history from /api/profile.json.
+	templates {
+		mime_types text/markdown
+	}
+	file_server
+}
+
+handle /about.md {
+	header Content-Type "text/markdown; charset=utf-8"
+	templates {
+		mime_types text/markdown
+	}
 	file_server
 }
 

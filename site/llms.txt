@@ -1,8 +1,8 @@
 # Julian Prokay
 
-> Principal engineer with 15 years of experience architecting systems, building teams, and deploying infrastructure. Writing about AI-assisted development, software engineering, and the systems around both.
+> Principal engineer and former CTO with 15 years across consulting, enterprise, and startups. Writing about AI-assisted development, software engineering, and the systems around both.
 
-I'm Julian Prokay. I currently work on agentic insurance at Counterpart and write about the practical side of building software with agents: where they help, where they make a mess, and how the engineer's job changes when writing the code is no longer the bottleneck.
+I'm Julian Prokay. I build agent harnesses for insurance at Counterpart and write about the practical side of building software with agents: where they help, where they make a mess, and how the engineer's job changes when writing the code is no longer the bottleneck.
 
 ## Consulting
 

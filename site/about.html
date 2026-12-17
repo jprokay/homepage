@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+{{- $profile := readFile "/api/profile.json" | fromJson }}
+{{- $person := $profile.person }}
 <html lang="en">
 
 <head>
@@ -6,12 +8,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="ie=edge" />
   <meta name="description"
-    content="Julian Prokay — Principal Engineer with 15 years of experience. Currently building agentic insurance at Counterpart. Previously CTO at TrueBuilt Software." />
+    content="Julian Prokay — {{ $person.summary }}" />
   <link rel="canonical" href="https://jprokay.com/about" />
 
   <!-- Open Graph tags -->
   <meta property="og:title" content="About Julian Prokay — Principal Engineer" />
-  <meta property="og:description" content="Principal Engineer with 15 years of experience architecting systems, building teams, and deploying infrastructure." />
+  <meta property="og:description" content="{{ $person.summary }}" />
   <meta property="og:type" content="profile" />
   <meta property="og:url" content="https://jprokay.com/about" />
   <meta property="og:image" content="https://jprokay.com/public/me.jpg" />
@@ -20,7 +22,7 @@
   <!-- Twitter Card tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="About Julian Prokay — Principal Engineer" />
-  <meta name="twitter:description" content="Principal Engineer with 15 years of experience architecting systems, building teams, and deploying infrastructure." />
+  <meta name="twitter:description" content="{{ $person.summary }}" />
   <meta name="twitter:image" content="https://jprokay.com/public/me.jpg" />
   <link rel="icon" href="public/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,12 +46,18 @@
         "@id": "https://jprokay.com/about#person",
         "name": "Julian Prokay",
         "url": "https://jprokay.com/about",
-        "jobTitle": "Principal Engineer",
-        "description": "Principal engineer with 15 years of experience architecting systems, building teams, and deploying infrastructure.",
+        "jobTitle": {{ toJson $person.role }},
+        "description": {{ toJson $person.summary }},
         "image": "https://jprokay.com/public/me.jpg",
+        {{- with index $profile.work_history 0 }}{{ if not .end }}
         "worksFor": {
           "@type": "Organization",
-          "name": "Counterpart"
+          "name": {{ toJson .company }}
+        },
+        {{- end }}{{ end }}
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": {{ toJson (index $profile.education 0).school }}
         },
         "sameAs": [
           "https://github.com/jprokay",
@@ -72,8 +80,8 @@
         <div class="spaced-flex margin-bottom-lg">
           <div id="about-me">
             <h2 id="about-heading">Julian Prokay</h2>
-            <p class="no-margin">Principal engineer with 15 years of experience architecting systems, building teams,
-              and deploying infrastructure</p>
+            <p class="no-margin mono">{{ $person.headline }}</p>
+            <p>{{ $person.summary }}</p>
             <div class="flex-row align-center gap-sm social">
               <a href="https://www.linkedin.com/in/julian-prokay/" target="_blank" aria-label="LinkedIn profile">
                 <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024" class="social-icon" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
@@ -110,70 +118,39 @@ public/me_odkxqu_c_scale,w_650.jpg 650w" alt="Profile of Julian when he had medi
       </section>
       <section aria-labelledby="work-history-heading" class="history margin-top-lg">
         <h2 id="work-history-heading">Work History</h2>
-        <section class="work-history" aria-labelledby="counterpart-software-heading">
+        {{- /* Work history is rendered from /api/profile.json. Edit that file, not this markup. */}}
+        {{- range $job := $profile.work_history }}
+        <section class="work-history" aria-labelledby="{{ $job.id }}-heading">
           <div>
-            <h3 id="counterpart-software-heading">Counterpart</h3>
-            <span class="dates">[Jun. 2024 - Present]</span>
+            <h3 id="{{ $job.id }}-heading">{{ $job.company }}</h3>
+            <span class="dates">[{{ toDate "2006-01" $job.start | date "Jan 2006" }} – {{ if $job.end }}{{ toDate "2006-01" $job.end | date "Jan 2006" }}{{ else }}Present{{ end }}]</span>
           </div>
-          <p class="job-title">Principal Engineer</p>
+          <p class="job-title">{{ $job.title }}</p>
+          {{- if $job.roles_note }}
+          <p class="job-note">{{ $job.roles_note }}</p>
+          {{- end }}
           <ul class="work-details">
-            <li>Led a team of 5 engineers to build a bespoke insurance program management system for a national carrier within 5 months</li>
-            <li>Building out core features of Counterpart's Agentic Insurance platform</li>
-            <li>Working to standardize development & increase performance of the team as a whole through AI-enabled tooling & training</li>
-            <li class="mono">Tech: Typescript | Python | Django | AWS</li>
+            {{- range $job.highlights }}
+            <li>{{ . }}</li>
+            {{- end }}
+            {{- if $job.technology }}
+            <li class="mono">Tech: {{ join " | " $job.technology }}</li>
+            {{- end }}
           </ul>
         </section>
-
-        <section class="work-history" aria-labelledby="truebuilt-software-heading">
+        {{- end }}
+      </section>
+      <section aria-labelledby="education-heading" class="history margin-top-lg">
+        <h2 id="education-heading">Education</h2>
+        {{- range $profile.education }}
+        <section class="work-history">
           <div>
-            <h3 id="truebuilt-software-heading">TrueBuilt Software</h3>
-            <span class="dates">[Jun. 2022 - Feb. 2024]</span>
+            <h3>{{ .school }}</h3>
+            <span class="dates">[{{ .start }} – {{ .end }}]</span>
           </div>
-          <p class="job-title">CTO & Cofounder</p>
-          <ul class="work-details">
-            <li>Hired and lead a team of 5 engineers and 1 designer to produce a pre-construction software suite in the
-              cloud</li>
-            <li>Implemented a modified version of Shape-Up using Linear & Notion to encourage autonomy & increase speed
-              of feature development</li>
-            <li>Key features include: Multiplayer, computer-vision assisted tools, large PDF processing (1000+ page
-              documents), text search</li>
-            <li class="mono">Tech: Typescript | NextJS | Vercel | AWS | Roboflow</li>
-          </ul>
+          <p class="job-title">{{ .degree }}</p>
         </section>
-        <section class="work-history" aria-labelledby="assistalong-software-heading">
-          <div>
-            <h3 id="assistalong-software-heading">Assistalong</h3>
-            <span class="dates">[Mar. 2021 - Mar. 2022]</span>
-          </div>
-          <p class="job-title">Founding Software Engineer</p>
-          <ul class="work-details">
-            <li>Architected and designed a Ruby on Rails API serving a mobile shoppng cart created with NextJS. A
-              Shopify storefront could use AssistAlong to generate mobile-friendly webpages for featured items</li>
-            <li>Developed an automatic reminder system via Twilio and Stripe to support re-purchasing an item via SMS
-            </li>
-            <li class="mono">Tech: NextJS | Ruby on Rails | AWS | Shopify</li>
-          </ul>
-        </section>
-        <section class="work-history" aria-labelledby="workday-software-heading">
-          <div>
-            <h3 id="workday-software-heading">Workday</h3>
-            <span class="dates">[Feb. 2015 - Feb. 2022]</span>
-          </div>
-          <p class="job-title">Principal Software Engineer - Internal Tools</p>
-          <ul class="work-details">
-            <li>Refactored an internal, legacy Scala application responsible for parsing and storing 5+ terabytes of log
-              files per week, migrated the database infrastructure from on-premise to Mongo Atlas, and increased uptime
-              to 99%</li>
-            <li>
-              Created a full-stack Ruby on Rails application to streamline the testing of the Workday application via
-              parallel test execution across a pool of thousands of Amazon EC2 instances saving an individual developer
-              hundreds of hours a month of test time
-            </li>
-            <li>Won a company-wide Hackathon by building a revision control system for the Workday application which was
-              later developed into a production-ready tool</li>
-            <li class="mono">Tech: Ruby on Rails | Scala | MongoDB</li>
-          </ul>
-        </section>
+        {{- end }}
       </section>
     </article>
   </main>

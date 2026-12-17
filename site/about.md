@@ -1,43 +1,31 @@
-# About Julian Prokay
+{{- /* Rendered by Caddy from /api/profile.json. Edit that file for work history. */ -}}
+{{- $profile := readFile "/api/profile.json" | fromJson -}}
+{{- $person := $profile.person -}}
+# About {{ $person.name }}
 
-I am a principal engineer with 15 years of experience architecting systems, building teams, and deploying infrastructure.
+{{ $person.headline }}
+
+{{ $person.summary }}
 
 ## Work history
+{{ range $job := $profile.work_history }}
+### {{ $job.company }}
 
-### Counterpart
-
-**Principal Engineer, June 2024 to present**
-
-- Led a team of five engineers that built a bespoke insurance program management system for a national carrier in five months.
-- Build core features of Counterpart's agentic insurance platform.
-- Standardize development practices and improve team performance through AI-enabled tooling and training.
-- Technology: TypeScript, Python, Django, AWS.
-
-### TrueBuilt Software
-
-**CTO and cofounder, June 2022 to February 2024**
-
-- Hired and led a team of five engineers and one designer building a cloud preconstruction software suite.
-- Adapted Shape Up with Linear and Notion to encourage autonomy and increase development speed.
-- Shipped multiplayer workflows, computer-vision-assisted tools, text search, and processing for construction documents with more than 1,000 pages.
-- Technology: TypeScript, Next.js, Vercel, AWS, Roboflow.
-
-### AssistAlong
-
-**Founding software engineer, March 2021 to March 2022**
-
-- Architected a Ruby on Rails API for mobile-friendly Shopify storefronts built with Next.js.
-- Built automated reminders through Twilio and Stripe for purchasing an item again by SMS.
-- Technology: Next.js, Ruby on Rails, AWS, Shopify.
-
-### Workday
-
-**Principal software engineer, internal tools, February 2015 to February 2022**
-
-- Refactored a Scala application that parsed and stored more than five terabytes of logs each week, moved its database infrastructure to MongoDB Atlas, and increased uptime to 99%.
-- Built a Ruby on Rails system that ran tests in parallel across thousands of Amazon EC2 instances, saving individual developers hundreds of hours of test time each month.
-- Won a company-wide hackathon with a revision-control system for the Workday application that was later developed into a production tool.
-- Technology: Ruby on Rails, Scala, MongoDB.
+**{{ $job.title }}, {{ toDate "2006-01" $job.start | date "January 2006" }} to {{ if $job.end }}{{ toDate "2006-01" $job.end | date "January 2006" }}{{ else }}present{{ end }}**
+{{ if $job.roles_note }}
+{{ $job.roles_note }}
+{{ end }}
+{{ range $job.highlights -}}
+- {{ . }}
+{{ end -}}
+{{ if $job.technology -}}
+- Technology: {{ join ", " $job.technology }}.
+{{ end -}}
+{{ end }}
+## Education
+{{ range $profile.education }}
+- {{ .degree }}, {{ .school }} ({{ .start }} to {{ .end }})
+{{- end }}
 
 ## Consulting
 

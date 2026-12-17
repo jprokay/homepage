@@ -47,7 +47,11 @@ The site runs on http://localhost:80 by default.
 - `site/public/`: Static assets (CSS, images, favicon, sitemap)
 
 ### Key Pages
-- `index.html`: Homepage with work history
+- `index.html`: Homepage (post feed)
+- `about.html` / `about.md`: Profile and work history, both rendered from
+  `site/api/profile.json`. Edit work history, education, and the summary in
+  that JSON file only. `about.md` is a Caddy template (the Caddyfile enables
+  `templates` for `text/markdown` on `/about` and `/about.md` only).
 - `feed.html`: Blog post listing
 - `post.html`: Dynamic post template that renders markdown files
 - `blog.html`: Static blog page (legacy)
